@@ -1,15 +1,15 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2027 새해 깜짝 선물 - 남산타워 불꽃축제</title>
+  <title>2027 새해 깜짝 선물 - 남산서울타워 불꽃축제</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background: radial-gradient(circle at 50% 35%, #162238 0%, #090d16 75%);
+      background: linear-gradient(180deg, #060b18 0%, #0d1b36 48%, #152544 78%, #090e1a 100%);
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       display: flex;
@@ -17,12 +17,12 @@
       align-items: center;
       text-align: center;
       user-select: none;
-      transition: background 0.8s ease;
+      transition: background 0.9s ease;
     }
     body.festival-active {
-      background: radial-gradient(circle at 50% 30%, #2e3b63 0%, #111827 72%);
+      background: linear-gradient(180deg, #162247 0%, #273869 48%, #2e335c 78%, #0d1324 100%);
     }
-    canvas#fireworksCanvas {
+    canvas#fxCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -30,163 +30,202 @@
       pointer-events: none;
       z-index: 1;
     }
-    .sky-glow {
+    .sky-flash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 30%, rgba(255, 236, 179, 0.34), transparent 64%);
+      background: radial-gradient(circle at 50% 34%, rgba(255, 232, 163, 0.38), rgba(244, 114, 182, 0.14) 45%, transparent 72%);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
-      transition: opacity 0.6s ease;
+      transition: opacity 0.5s ease;
     }
-    .sky-glow.on { opacity: 1; }
-    .container {
+    .sky-flash.on { opacity: 1; }
+
+    .wrap {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
-      padding: 20px 16px 36px;
+      max-width: 460px;
+      padding: 20px 16px 38px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    .header-msg {
-      margin-bottom: 8px;
-      line-height: 1.45;
-    }
     .header-ko {
-      font-size: 18.5px;
+      font-size: 19px;
       font-weight: 700;
+      line-height: 1.4;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
     }
-    .name-highlight { color: #fde047; }
+    .sender-accent { color: #fde047; }
     .header-en {
-      font-size: 13px;
+      font-size: 13.5px;
       color: #cbd5e1;
-      margin-top: 3px;
+      margin-top: 4px;
     }
+
     .celebration-banner {
       min-height: 88px;
+      margin-top: 6px;
+      margin-bottom: -14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transform: translateY(8px) scale(0.92);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-      margin-bottom: -10px;
+      transform: translateY(10px) scale(0.9);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+      pointer-events: none;
     }
     .celebration-banner.show {
       opacity: 1;
       transform: translateY(0) scale(1);
     }
-    .hny-text {
-      font-size: 29px;
+    .hny-title {
+      font-size: 30px;
       font-weight: 800;
       color: #fef08a;
-      text-shadow: 0 0 16px rgba(250, 204, 21, 0.95), 0 0 30px rgba(251, 146, 60, 0.8);
+      text-shadow: 0 0 16px rgba(250, 204, 21, 0.95), 0 0 34px rgba(251, 146, 60, 0.85);
     }
-    .year-text {
-      font-size: 44px;
+    .hny-year {
+      font-size: 46px;
       font-weight: 900;
-      line-height: 1.05;
-      color: #ffffff;
-      text-shadow: 0 0 20px rgba(244, 114, 182, 0.95), 0 0 34px rgba(56, 189, 248, 0.85);
+      line-height: 1.04;
       letter-spacing: 3px;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(244, 114, 182, 0.95), 0 0 38px rgba(56, 189, 248, 0.85);
     }
-    .banner-sender {
-      margin-top: 4px;
-      font-size: 16px;
+    .hny-name {
+      margin-top: 3px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #bae6fd;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
     }
-    .tower-stage {
+
+    .tower-box {
       position: relative;
-      width: 240px;
-      height: 320px;
+      width: 320px;
+      height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    svg#namsanTower {
+    svg#namsanSvg {
       width: 100%;
       height: 100%;
       overflow: visible;
     }
     .bulb {
       fill: #334155;
-      opacity: 0.35;
+      opacity: 0.28;
       transition: fill 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
     }
-    .bulb.lit {
-      fill: #fde047;
+    .bulb.on-gold {
+      fill: #fef08a;
       opacity: 1;
-      filter: drop-shadow(0 0 6px #facc15) drop-shadow(0 0 12px #fb923c);
+      filter: drop-shadow(0 0 5px #facc15) drop-shadow(0 0 11px #f59e0b);
     }
-    .tower-window {
+    .bulb.on-pink {
+      fill: #f9a8d4;
+      opacity: 1;
+      filter: drop-shadow(0 0 5px #ec4899) drop-shadow(0 0 11px #f472b6);
+    }
+    .bulb.on-cyan {
+      fill: #7dd3fc;
+      opacity: 1;
+      filter: drop-shadow(0 0 5px #0ea5e9) drop-shadow(0 0 11px #38bdf8);
+    }
+    .obs-glass {
       fill: #1e293b;
-      transition: fill 0.35s ease;
+      transition: fill 0.4s ease, filter 0.4s ease;
     }
-    .tower-window.lit { fill: #fef08a; }
-    .countdown-display {
+    .obs-glass.lit {
+      fill: #fef08a;
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.85));
+    }
+    .tower-beam {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .tower-beam.lit {
+      opacity: 0.42;
+    }
+    .beacon-dot {
+      fill: #ef4444;
+      animation: blinkBeacon 1.4s infinite ease-in-out;
+    }
+    @keyframes blinkBeacon {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px #ef4444); }
+      50% { opacity: 0.25; }
+    }
+
+    .countdown-num {
       position: absolute;
-      top: 52%;
+      top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      font-size: 62px;
+      font-size: 68px;
       font-weight: 900;
       color: #fef08a;
-      text-shadow: 0 0 22px rgba(250, 204, 21, 0.95), 0 4px 12px rgba(0, 0, 0, 0.8);
-      pointer-events: none;
+      text-shadow: 0 0 24px rgba(250, 204, 21, 0.95), 0 4px 14px rgba(0, 0, 0, 0.85);
       opacity: 0;
-      transition: opacity 0.2s ease;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .countdown-display.active { opacity: 1; }
-    .action-area {
-      margin-top: 6px;
-      min-height: 108px;
+    .countdown-num.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .controls {
+      margin-top: 4px;
+      min-height: 112px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
     .prompt-en {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 600;
       color: #fde68a;
       margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
-    .action-btn {
-      width: 76px;
-      height: 76px;
+    .main-btn {
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
-      box-shadow: 0 0 24px rgba(250, 204, 21, 0.35);
-      font-size: 36px;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.06));
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.4);
+      font-size: 38px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: pulseBtn 1.6s infinite ease-in-out;
+      animation: btnPulse 1.5s infinite ease-in-out;
     }
-    .action-btn.heart-mode {
-      box-shadow: 0 0 26px rgba(244, 63, 94, 0.6);
-      border-color: rgba(251, 113, 133, 0.65);
+    .main-btn.heart {
+      border-color: rgba(251, 113, 133, 0.75);
+      box-shadow: 0 0 28px rgba(244, 63, 94, 0.65);
     }
-    .action-btn:disabled {
+    .main-btn:disabled {
       opacity: 0.55;
       cursor: default;
       animation: none;
     }
-    @keyframes pulseBtn {
+    @keyframes btnPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      50% { transform: scale(1.09); }
     }
-    .share-section {
+
+    .share-area {
       width: 100%;
-      margin-top: 22px;
-      padding: 18px 10px 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -196,18 +235,18 @@
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .pointing-hands {
+    .share-hands {
       font-size: 22px;
       letter-spacing: 5px;
       margin-bottom: 10px;
     }
     .input-row {
-      display: flex;
-      gap: 8px;
       width: 100%;
+      display: flex;
       justify-content: center;
+      gap: 8px;
     }
-    .input-wrapper {
+    .input-box {
       flex: 1;
       max-width: 245px;
       height: 46px;
@@ -224,7 +263,7 @@
       outline: none;
       font-size: 15px;
       font-weight: 600;
-      color: #1e293b;
+      color: #0f172a;
     }
     .confirm-btn {
       height: 46px;
@@ -240,25 +279,25 @@
     }
     .share-result {
       display: none;
-      margin-top: 12px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
+      margin-top: 12px;
       padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.22);
     }
-    .share-result.visible { display: block; }
-    .share-result-desc {
+    .share-result.open { display: block; }
+    .share-msg {
       font-size: 13.5px;
       color: #fde68a;
-      margin-bottom: 10px;
       font-weight: 600;
+      margin-bottom: 10px;
     }
-    .share-buttons {
+    .share-btns {
       display: flex;
       gap: 8px;
     }
-    .sub-share-btn {
+    .share-btns button {
       flex: 1;
       padding: 10px;
       border: none;
@@ -267,71 +306,52 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-share { background: #fee500; color: #191919; }
+    .btn-native { background: #fee500; color: #191919; }
     .btn-copy { background: #38bdf8; color: #0f172a; }
   </style>
 </head>
 <body>
-  <div class="sky-glow" id="skyGlow"></div>
-  <canvas id="fireworksCanvas"></canvas>
+  <div class="sky-flash" id="skyFlash"></div>
+  <canvas id="fxCanvas"></canvas>
 
-  <div class="container">
-    <div class="header-msg">
-      <div class="header-ko"><span class="name-highlight" id="senderKo">Joungmi Chu</span>님이 새해 깜짝 선물을 남겼어요</div>
+  <main class="wrap">
+    <header>
+      <div class="header-ko"><span class="sender-accent" id="senderKo">Joungmi Chu</span>님이 새해 깜짝 선물을 남겼어요</div>
       <div class="header-en"><span id="senderEn">Joungmi Chu</span> left a New Year surprise gift for you</div>
-    </div>
+    </header>
 
-    <div class="celebration-banner" id="celebrationBanner">
-      <div class="hny-text">Happy New Year !</div>
-      <div class="year-text">2027</div>
-      <div class="banner-sender" id="bannerSender">Joungmi Chu</div>
-    </div>
+    <section class="celebration-banner" id="celebrationBanner">
+      <div class="hny-title">Happy New Year !</div>
+      <div class="hny-year">2027</div>
+      <div class="hny-name" id="bannerSender">Joungmi Chu</div>
+    </section>
 
-    <div class="tower-stage">
-      <svg id="namsanTower" viewBox="0 0 240 340" xmlns="http://w3.org">
-        <path d="M10 330 Q120 278 230 330 Z" fill="#0f172a" />
-        <path d="M35 330 Q120 292 205 330 Z" fill="#1e293b" />
-        <polygon points="75,305 165,305 155,285 85,285" fill="#334155" stroke="#475569" stroke-width="1.5" />
-        <polygon points="68,286 172,286 160,276 80,276" fill="#475569" />
-        <polygon points="107,276 133,276 127,138 113,138" fill="#cbd5e1" />
-        <polygon points="94,138 146,138 152,116 88,116" fill="#94a3b8" />
-        <rect class="tower-window" x="95" y="121" width="50" height="10" rx="3" />
-        <polygon points="90,116 150,116 136,102 104,102" fill="#e2e8f0" />
-        <rect x="112" y="76" width="16" height="26" fill="#cbd5e1" />
-        <polygon points="117,76 123,76 121,16 119,16" fill="#f8fafc" />
+    <section class="tower-box">
+      <svg id="namsanSvg" viewBox="0 0 320 360" xmlns="http://w3.org">
+        <defs>
+          <linearGradient id="shaftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#64748b" />
+            <stop offset="38%" stop-color="#e2e8f0" />
+            <stop offset="68%" stop-color="#cbd5e1" />
+            <stop offset="100%" stop-color="#475569" />
+          </linearGradient>
+          <linearGradient id="beamLeft" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="beamRight" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#070b14" />
+          </linearGradient>
+        </defs>
 
-        <g id="light-step-5">
-          <circle class="bulb" cx="84" cy="281" r="4" />
-          <circle class="bulb" cx="102" cy="281" r="4" />
-          <circle class="bulb" cx="120" cy="281" r="4" />
-          <circle class="bulb" cx="138" cy="281" r="4" />
-          <circle class="bulb" cx="156" cy="281" r="4" />
-        </g>
-        <g id="light-step-4">
-          <circle class="bulb" cx="109" cy="252" r="3.8" />
-          <circle class="bulb" cx="131" cy="252" r="3.8" />
-          <circle class="bulb" cx="111" cy="228" r="3.8" />
-          <circle class="bulb" cx="129" cy="228" r="3.8" />
-        </g>
-        <g id="light-step-3">
-          <circle class="bulb" cx="112" cy="202" r="3.6" />
-          <circle class="bulb" cx="128" cy="202" r="3.6" />
-          <circle class="bulb" cx="113" cy="178" r="3.6" />
-          <circle class="bulb" cx="127" cy="178" r="3.6" />
-        </g>
-        <g id="light-step-2">
-          <circle class="bulb" cx="114" cy="154" r="3.5" />
-          <circle class="bulb" cx="126" cy="154" r="3.5" />
-          <circle class="bulb" cx="98" cy="110" r="3.6" />
-          <circle class="bulb" cx="120" cy="108" r="3.8" />
-          <circle class="bulb" cx="142" cy="110" r="3.6" />
-        </g>
-        <g id="light-step-1">
-          <circle class="bulb" cx="120" cy="88" r="3.6" />
-          <circle class="bulb" cx="120" cy="60" r="3.4" />
-          <circle class="bulb" cx="120" cy="38" r="3.4" />
-        </g>
-        <g id="light-step-0">
-          <circle class="bulb" cx="120" cy="14" r="5.5" />
-        </g>
-      </svg>
+        <!-- 전망대 서치라이트 불빛 -->
+        <polygon class="tower-beam" id="beamL" points="160,126 18,12 68,4" fill="url(#beamLeft)" />
+        <polygon class="tower-beam" id="beamR" points="160,126 302,12 252,4" fill="url(#beamRight)" />
+
+        <!-- 먼 서울 도심 실루엣 & 불빛 -->
+        <g fill="#0c1528">
