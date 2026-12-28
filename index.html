@@ -33,14 +33,13 @@
     .sky-flash {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 34%, rgba(255, 232, 163, 0.38), rgba(244, 114, 182, 0.14) 45%, transparent 72%);
+      background: radial-gradient(circle at 50% 34%, rgba(255, 232, 163, 0.36), rgba(244, 114, 182, 0.14) 45%, transparent 72%);
       opacity: 0;
       pointer-events: none;
       z-index: 1;
       transition: opacity 0.5s ease;
     }
     .sky-flash.on { opacity: 1; }
-
     .wrap {
       position: relative;
       z-index: 2;
@@ -63,7 +62,6 @@
       color: #cbd5e1;
       margin-top: 4px;
     }
-
     .celebration-banner {
       min-height: 88px;
       margin-top: 6px;
@@ -100,13 +98,11 @@
       font-size: 16.5px;
       font-weight: 700;
       color: #bae6fd;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
     }
-
     .tower-box {
       position: relative;
       width: 320px;
-      height: 360px;
+      height: 350px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -118,7 +114,7 @@
     }
     .bulb {
       fill: #334155;
-      opacity: 0.28;
+      opacity: 0.3;
       transition: fill 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
     }
     .bulb.on-gold {
@@ -148,9 +144,7 @@
       opacity: 0;
       transition: opacity 0.8s ease;
     }
-    .tower-beam.lit {
-      opacity: 0.42;
-    }
+    .tower-beam.lit { opacity: 0.44; }
     .beacon-dot {
       fill: #ef4444;
       animation: blinkBeacon 1.4s infinite ease-in-out;
@@ -159,10 +153,9 @@
       0%, 100% { opacity: 1; filter: drop-shadow(0 0 8px #ef4444); }
       50% { opacity: 0.25; }
     }
-
     .countdown-num {
       position: absolute;
-      top: 50%;
+      top: 52%;
       left: 50%;
       transform: translate(-50%, -50%);
       font-size: 68px;
@@ -171,13 +164,9 @@
       text-shadow: 0 0 24px rgba(250, 204, 21, 0.95), 0 4px 14px rgba(0, 0, 0, 0.85);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
     }
-    .countdown-num.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1.06);
-    }
-
+    .countdown-num.show { opacity: 1; }
     .controls {
       margin-top: 4px;
       min-height: 112px;
@@ -191,7 +180,6 @@
       font-weight: 600;
       color: #fde68a;
       margin-bottom: 10px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
     }
     .main-btn {
       width: 78px;
@@ -220,7 +208,6 @@
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.09); }
     }
-
     .share-area {
       width: 100%;
       margin-top: 20px;
@@ -327,31 +314,32 @@
     </section>
 
     <section class="tower-box">
-      <svg id="namsanSvg" viewBox="0 0 320 360" xmlns="http://w3.org">
+      <svg id="namsanSvg" viewBox="0 0 320 350" xmlns="http://w3.org">
         <defs>
           <linearGradient id="shaftGrad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#64748b" />
-            <stop offset="38%" stop-color="#e2e8f0" />
-            <stop offset="68%" stop-color="#cbd5e1" />
+            <stop offset="38%" stop-color="#f1f5f9" />
+            <stop offset="70%" stop-color="#cbd5e1" />
             <stop offset="100%" stop-color="#475569" />
           </linearGradient>
-          <linearGradient id="beamLeft" x1="100%" y1="100%" x2="0%" y2="0%">
+          <linearGradient id="beamLGrad" x1="100%" y1="100%" x2="0%" y2="0%">
             <stop offset="0%" stop-color="#fef08a" stop-opacity="0.7" />
             <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
           </linearGradient>
-          <linearGradient id="beamRight" x1="0%" y1="100%" x2="100%" y2="0%">
+          <linearGradient id="beamRGrad" x1="0%" y1="100%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.7" />
             <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
           </linearGradient>
-          <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1e293b" />
-            <stop offset="100%" stop-color="#070b14" />
-          </linearGradient>
         </defs>
 
-        <!-- 전망대 서치라이트 불빛 -->
-        <polygon class="tower-beam" id="beamL" points="160,126 18,12 68,4" fill="url(#beamLeft)" />
-        <polygon class="tower-beam" id="beamR" points="160,126 302,12 252,4" fill="url(#beamRight)" />
+        <polygon class="tower-beam" id="beamL" points="160,124 22,12 72,4" fill="url(#beamLGrad)" />
+        <polygon class="tower-beam" id="beamR" points="160,124 298,12 248,4" fill="url(#beamRGrad)" />
 
-        <!-- 먼 서울 도심 실루엣 & 불빛 -->
-        <g fill="#0c1528">
+        <path d="M0,340 L0,305 L24,305 L24,292 L46,292 L46,312 L72,312 L72,298 L96,298 L96,340 Z" fill="#0b1324" />
+        <path d="M224,340 L224,300 L248,300 L248,288 L272,288 L272,306 L296,306 L296,294 L320,294 L320,340 Z" fill="#0b1324" />
+        <circle cx="34" cy="300" r="1.4" fill="#fde68a" />
+        <circle cx="82" cy="306" r="1.4" fill="#7dd3fc" />
+        <circle cx="238" cy="306" r="1.4" fill="#fde68a" />
+        <circle cx="262" cy="296" r="1.4" fill="#f9a8d4" />
+
+        <path d="M0,350 Q160,268 320,350 Z" fill="#132038" />
